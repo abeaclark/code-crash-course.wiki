@@ -4,17 +4,14 @@
 
 Software development makes use of lots of tools that don't come standard on most computers. Many tutorials you will find will say things like "install git", "use brew to install the cli", or something similar. It is easiest if you can set up many of these things up front, that way you are ready when you need them.
 
-I recommend following [this guide](https://github.com/nicolashery/mac-dev-setup) if you are a Mac user.
-
-* Feel free to skip: Consolas, Vim, IPython, Numpy and Scipy, MySQL Workbench, LESS, MongoDB, Redis, Elastic Search
+:white_check_mark: Follow [this guide](https://github.com/nicolashery/mac-dev-setup) if you are a Mac user.
+*NOTE: Feel free to skip: Consolas, Vim, IPython, Numpy and Scipy, MySQL Workbench, LESS, MongoDB, Redis, Elastic Search*
 
 ## Sign up for Github
 
 [Github](https://github.com/) -- Github is a cloud-based, free (for public repositories) place for you to store your code. You can collaborate with other developers on projects. You can also find LOTS of very helpful "Packages" that other developers have built that help you accomplish specific tasks in the language of your choice.
 
-### Work through the following resources:
-
-* [What is Github](https://guides.github.com/activities/hello-world/)
+:white_check_mark: Work through this introduction: [What is Github](https://guides.github.com/activities/hello-world/)
 
 ## Software packages
 Thank goodness, you don't have to start from scratch every time you write software. Developers have written and published lots of tools to help you along the way. Lots of times, for simple projects you can simple string together pieces of code that others have written!
@@ -33,12 +30,14 @@ Javascript | npm | `package.json`
 Python | pip | `requirements.txt`
 Ruby | gems | `gemfile`
 
-We will be using Python and Javascript primarily in these lessons. Do you rember seeing some of these package managers during the `Setup your dev machine` step?
+We will be using Python and Javascript primarily in these lessons. Do you remember seeing some of these package managers during the `Setup your dev machine` step?
 
 ## The command line
 Your Mac comes with a program called `Terminal`. You also just installed a program called iTerm. These both give you access to the terminal or "shell" of the computer. This gives you direct access to the Linux or Unix that is running your machine. Everything you can do in the GUI, you can do in the terminal. 
 
-For example, if I want to access the file system, I can do so. Try the following code in your terminal. (Lines with a `#` are comments)
+For example, if I want to access the file system, I can do so. 
+
+:white_check_mark: Try the following code in your terminal:
 
 cd stands for 'change directory'. Without a following argument, it gets you back to your base directory, AKA: ~
 ```
@@ -63,5 +62,5 @@ open <FILENAME_HERE>
 
 This is just an introduction to the command line. This feel VERY unnatural at first, but over time it will become a huge time saver and a basic tool to being a developer.
 
-Work through this course from codecademy: [Learn the Command Line](https://www.codecademy.com/learn/learn-the-command-line)
+:white_check_mark: Work through this course from codecademy: [Learn the Command Line](https://www.codecademy.com/learn/learn-the-command-line)
 
