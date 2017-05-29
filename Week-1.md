@@ -39,15 +39,15 @@ For example, if I want to access the file system, I can do so.
 
 :white_check_mark: Try the following code in your terminal:
 
-cd stands for 'change directory'. Without a following argument, it gets you back to your base directory, AKA: ~
+`cd` stands for 'change directory'. Without a following argument, it gets you back to your base directory, AKA: ~
 ```
 cd
 ```
-ls shows you all of the files that are at the current level of the file tree
+`ls` shows you all of the files that are at the current level of the file tree
 ```
 ls
 ```
-cd <NAME> brings you into a different folder, in this case "Desktop"
+`cd <NAME>` brings you into a different folder, in this case "Desktop"
 ```
 cd Desktop
 ```
