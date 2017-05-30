@@ -1,11 +1,11 @@
 # Week 1
-* [The command line](##The-command-line)
+* [The Command Line](##The-command-line)
 * [Sign up for Github](##Sign-up-for-Github)
 * [Set up your dev machine](##Setup-your-dev-machine)
 * [Introduction to Software Packages](##Introduction-to-Software-Packages)
 * [Stretch Goals](##Stretch-Goals)
 
-(##The-command-line)
+## The Command Line
 Your Mac comes with a program called `Terminal`. Later, you will install a program called iTerm. These both give you access to the terminal or "shell" of the computer. This gives you direct access to the Linux or Unix that is running your machine. Everything you can do in the GUI, you can do in the terminal. 
 
 For example, if I want to access the file system, I can do so. 
@@ -78,7 +78,7 @@ exit()
 ```
 Phew... now we're back to where we started.
 
-(##Sign-up-for-Github)
+## Sign up for Github
 
 [Github](https://github.com/) -- Github is a cloud-based, free (for public repositories) place for you to store your code. You can collaborate with other developers on projects. You can also find LOTS of very helpful "Packages" that other developers have built that help you accomplish specific tasks in the language of your choice.
 
@@ -87,14 +87,14 @@ Work through these tasks:
 :white_check_mark: [Introduction to git]Work through this introduction: [What is Github](https://www.codecademy.com/learn/learn-git)
 
 
-(##Setup-your-dev-machine)
+## Setup your dev machine
 
 Software development makes use of lots of tools that don't come standard on most computers. Many tutorials you will find will say things like "install git", "use brew to install the cli", or something similar. It is easiest if you can set up many of these things up front, that way you are ready when you need them.
 
 :white_check_mark: Follow [this guide](https://github.com/nicolashery/mac-dev-setup) if you are a Mac user.
 *NOTE: Feel free to skip: Consolas, Vim, IPython, Numpy and Scipy, MySQL Workbench, LESS, MongoDB, Redis, Elastic Search*
 
-(##Introduction-to-Software-Packages)
+## Introduction to Software Packages
 Thank goodness, you don't have to start from scratch every time you write software. Developers have written and published lots of tools to help you along the way. Lots of times, for simple projects you can simple string together pieces of code that others have written!
 
 You have likely heard of lots of languages (Python, Java, Javascript, Go, Ruby, R, etc.). The list could go on and on. Each language generally has the same basic functionality, but different benefits and tradeoffs. Typically the core language will contain functionality that is needed for almost any program (like logic operators, math, etc.).
@@ -124,7 +124,7 @@ Packages are typically "Open Source", which means that they are maintained and d
 
 The numbers you see next to each package refer to the version of the package you want to use in the app.
 
-(##Stretch-Goals)
+## Stretch Goals
 (These will take some googling on your part)
 
 * Use your new python skills to create a command line program. The program should ask for user input, and respond with an output of your choice. For example, the program could ask "How are you today?", the user inputs "Good", and the computer replies, "Thanks!"
