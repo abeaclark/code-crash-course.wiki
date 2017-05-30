@@ -35,6 +35,7 @@ This is just an introduction to the command line. This feel VERY unnatural at fi
 Try to make a habit of using the command line throughout our exercises. Learning the command line is like learning shortcuts in Microsoft Excel; It will make you a power-user over the long-term.
 
 Another nice thing about the command line is that it gives you access to a "Practice Space" for many languages. 
+
 :white_check_mark: Try the following exercise in your terminal:
 
 Type this and press enter:
@@ -109,6 +110,7 @@ obj C, swift | cocoapods | `podfile`
 We will be using Python and Javascript primarily in these lessons. Do you remember seeing some of these package managers during the `Setup your dev machine` step?
 
 Here is an [example package.json file](https://github.com/sahat/hackathon-starter/blob/master/package.json) from a node.js app. node.js is how you run javascript when not in the browser.
+
 :white_check_mark: Do the following:
 * Read over the file, what do you notice?
 * Look at the `dependencies` section. Google a few of the names in this format `node.js github <PACKAGE NAME HERE>`. See if you can figure out what several of the packages do based on the README in each repository you find.
@@ -117,3 +119,7 @@ Packages are typically "Open Source", which means that they are maintained and d
 
 The numbers you see next to each package refer to the version of the package you want to use in the app.
 
+## Stretch goals (These will take some googling on your part):
+
+* Use your new python skills to create a command line program. The program should ask for user input, and respond with an output of your choice. For example, the program could ask "How are you today?", the user inputs "Good", and the computer replies, "Thanks!"
+* Get started on the [Codecademy Javascript course](https://www.codecademy.com/learn/learn-javascript) (You'll notice a lot of similar structures to what you saw in python!)
