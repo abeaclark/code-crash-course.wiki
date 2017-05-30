@@ -1,9 +1,9 @@
 # Week 1
-* [The Command Line](##The-command-line)
-* [Sign up for Github](##Sign-up-for-Github)
-* [Set up your dev machine](##Setup-your-dev-machine)
-* [Introduction to Software Packages](##Introduction-to-Software-Packages)
-* [Stretch Goals](##Stretch-Goals)
+* [The Command Line](#the-command-line)
+* [Sign up for Github](#sign-up-for-github)
+* [Set up your dev machine](#setup-your-dev-machine)
+* [Introduction to Software Packages](#introduction-to-software-packages)
+* [Stretch Goals](#stretch-goals)
 
 ## The Command Line
 Your Mac comes with a program called `Terminal`. Later, you will install a program called iTerm. These both give you access to the terminal or "shell" of the computer. This gives you direct access to the Linux or Unix that is running your machine. Everything you can do in the GUI, you can do in the terminal. 
