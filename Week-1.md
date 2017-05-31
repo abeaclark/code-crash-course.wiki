@@ -3,6 +3,7 @@
 * [Sign up for Github](#sign-up-for-github)
 * [Set up your dev machine](#setup-your-dev-machine)
 * [Introduction to Software Packages](#introduction-to-software-packages)
+* [Introduction to Python](#introduction-to-python)
 * [Stretch Goals](#stretch-goals)
 
 ## The Command Line
@@ -124,8 +125,14 @@ Packages are typically "Open Source", which means that they are maintained and d
 
 The numbers you see next to each package refer to the version of the package you want to use in the app.
 
+## Introduction to Python
+Python is a powerful, yet relatively simple language. It is often used for data science or scientific research. It is also often used for backend web development. This week, focus on getting the basics of python down. In coming weeks, we'll build on these basic skills to develop more complex programs.
+
+:white_check_mark: Work through [Codecademy's Intro to Python](https://www.codecademy.com/learn/python)
+
 ## Stretch Goals
 (These will take some googling on your part)
 
 * Use your new python skills to create a command line program. The program should ask for user input, and respond with an output of your choice. For example, the program could ask "How are you today?", the user inputs "Good", and the computer replies, "Thanks!"
+* Get started on the [Codecademy HTML & CSS course](https://www.codecademy.com/learn/web)
 * Get started on the [Codecademy Javascript course](https://www.codecademy.com/learn/learn-javascript) (You'll notice a lot of similar structures to what you saw in python!)
