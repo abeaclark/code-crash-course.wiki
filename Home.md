@@ -23,6 +23,7 @@ The goal of this course is to lay a foundation for someone who has little to no 
   - Psuedocode
   - Build command-line programs
   - Introduction to databases and ORMs
+  - Design Basics
   - Introduction to HTML & CSS
   - Your first static site
   - Deploy a static site
