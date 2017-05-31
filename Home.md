@@ -11,5 +11,37 @@ The goal of this course is to lay a foundation for someone who has little to no 
 * python
 * sql (basics)
 
-## Concepts we'll cover
-* 
+## Roadmap:
+* Week 1
+  - The Command Line
+  - Sign up for Github
+  - Set up your dev machine
+  - Introduction to Python
+  - Introduction to Software Packages
+* Week 2
+  - Introduction to Object-oriented programming
+  - Psuedocode
+  - Build command-line programs
+  - Introduction to databases and ORMs
+  - Introduction to HTML & CSS
+  - Your first static site
+  - Deploy a static site
+* Week 3
+  - Code Hygiene (Keep it clean)
+  - Database design
+  - SQL
+  - Introduction to Javascript
+  - Anatomy of a Web App
+  - Your first Web App
+* Week 4
+  - Javascript
+  - Python Review
+  - Deploy a Web App
+* Week 5
+  - Designing a REST API
+  - Writing tests
+  - Integrating with external APIs
+* Week 6
+  - Algorithms
+  - Review
+
