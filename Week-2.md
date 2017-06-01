@@ -120,6 +120,44 @@ cow.make_moo_sound()
 * https://www.udacity.com/wiki/classes
 
 ## Build command-line programs
+```
+# To run this code
+# save it to a file
+# in the terminal, cd into the directory where you saved it
+# then type: `python <NAME OF FILE WITH EXTENSION>` in the terminal
+
+exit = False
+
+while not exit:
+    welcome_prompt = '''
+    Welcome to the command line. How are you feeling?
+    1) Great
+    2) Scared
+    3) Sleepy
+
+    Please respond with the number of your choice (1, 2, or 3)\n
+    '''
+    response = input(welcome_prompt)
+
+    if response == 1:
+        print("Awesome!")
+    elif response == 2:
+        print("Don't be scared, you're doing great")
+    elif response == 3:
+        print("Get some rest!")
+    else:
+        print("hmmm.... I don't recognize that response")
+
+    print('')
+    print('')
+    print('')
+
+    exit_response = input("Would you like to change your answer? 1) Yes 2) No \n")
+
+    if exit_response == 2:
+        exit = True
+
+```
 ## Introduction to databases and ORMs
 ## Design Basics
 ## Introduction to HTML & CSS
