@@ -105,6 +105,16 @@ class Cow(Animal):
         print ('MooOOooOO!')
 
 ```
+You can use them like this:
+```
+cow = Cow('Bess', 16, 3.4)
+cow.age
+# => 16
+cow.eat()
+# => 'eating food'
+cow.make_moo_sound()
+# => 'MooOOooOO!'
+```
 
 #### References:
 * https://www.udacity.com/wiki/classes
