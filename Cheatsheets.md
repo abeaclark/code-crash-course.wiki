@@ -2,6 +2,9 @@
 
 Here is a collection of reference materials for key languages and concepts
 
+* [html](http://www.simplehtmlguide.com/cheatsheet.php)
+* [css](https://adam-marsden.co.uk/css-cheat-sheet/)
+  - [flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
 * [git](https://education.github.com/git-cheat-sheet-education.pdf)
 * [python](https://github.com/ehmatthes/pcc/releases/download/v1.0.0/beginners_python_cheat_sheet_pcc.pdf)
 * javascript
