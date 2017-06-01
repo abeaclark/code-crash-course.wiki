@@ -119,6 +119,7 @@ cow.make_moo_sound()
 * https://www.udacity.com/wiki/classes
 
 ## Build command-line programs
+The command line is a simple interface, which makes it great for experimenting with new code concepts. Here is an example script to show you how you can work with the command line:
 ```
 # To run this code
 # save it to a file
@@ -157,6 +158,19 @@ while not exit:
         exit = True
 
 ```
+Without running the file, can you trace the code to understand how it will progress? Now, run the program and see if you were right!
+
+Now it's your turn. Using your new Object Oriented Programming skills, create a program that is a basic CRM for a business. It should do the following:
+* Have classes internally to represent Employees and Customers
+* Employees should have a `name`, `ssn`, `annual_salary`
+* Customers should have a `name`, `email`, `credit_card_number`
+* The program should present a menu that allows you to add an employee, add a customer, and view a list of employees or customers
+
+This is a relatively challenging assignment. Take a few minutes to strategize / psuedocode how you can tackle this.
+* Could you benefit from class inheritance?
+* What can you learn from the code above?
+* How can you store data? (An array would be a good option)
+
 ## Introduction to databases and ORMs
 ## Design Basics
 ## Introduction to HTML & CSS
