@@ -73,6 +73,39 @@ Let's Psuedocode how classes representing animals could look:
 
 -----
 
+We just created classes for two animals, and a general class that is inherited into these two classes. Inheritance means that you give all of the parent functionality to the child. Then, the child can modify or add to that functionality.
+
+So, in this case a `Cow` will also have `name` & `age` attributes, as well as `eat_food` & `sleep` functions. However, neither the `Animal` nor `Snake` classes have `average_milk_production` as an attribute. This makes sense, because it is an attribute that is specific to cows.
+
+#### Why / How do you use classes?
+Classes are great building blocks for your application. If you are tracking animals in the zoo, you want a standardized way to refer to the animals so that you know what to expect when you are writing and reading data. Also, as seen, you can group functions that are specific to one domain. This helps a lot with code cleanliness, readability, and usability.
+
+An `Instance` represents one occurrence of a Class. For example, in a heard of cows, each cow is one instance of the `Cow` class. The instance stores values that are specific to that cow. This makes sense, because you want to name one cow "Bessie" and another "Andrew".
+
+In python classes look like this:
+```
+class Animal(object):
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+    
+    def eat_food(self):
+        print('eating food')
+    
+    def sleep(self):
+        print('sleeping')
+
+class Cow(Animal):
+    def __init__(self, name, age, average_milk_production):
+        self.name = name
+        self.age = age
+        self.average_milk_production = average_milk_production
+
+    def make_moo_sound(self):
+        print ('MooOOooOO!')
+
+```
+
 #### References:
 * https://www.udacity.com/wiki/classes
 
