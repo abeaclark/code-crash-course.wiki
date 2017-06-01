@@ -8,7 +8,6 @@ TO BE UPDATED!!!
 * [Design Basics](#design-basics)
 * [Introduction to HTML and CSS](#introduction-to-html-and-css)
 * [Your first static site](#your-first-static-site)
-* [Deploy a static site](#deploy-a-static-site)
 
 ## Psuedocode
 Psuedocode is the process of writing words to represent what you will write in code. Psudeocode is language agnostic (this same psuedocode could be implemented in Python, Ruby, etc.). It is a tool to help you organize your thoughts before coding, and also coordinate with other developers to make sure you are all aligned on the vision.
@@ -207,6 +206,18 @@ In the css, you will notice a few things:
 
 :white_check_mark: Do the [Codecademy HTML & CSS course](https://www.codecademy.com/learn/learn-html-css)
 
+#### Resources:
+* [HTML cheatsheet](http://www.simplehtmlguide.com/cheatsheet.php)
+* CSS Frameworks:
+  - [Twitter Bootstrap](http://getbootstrap.com/getting-started/#examples)
+  - [Zurb Foundation](http://zurb.com/responsive)
+* [Flex-box](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) (not supported by all browsers, but makes CSS MUCH EASIER)
 
 ## Your first static site
-## Deploy a static site
+Let's be honest, you want to make something cool. Lets start with your personal site. When we are done, we'll have your site up on the web so you can show it off.
+
+1) Come up with a basic design for your site (I recommend a single page for now)
+2) Code the design using HTML and CSS. Call the file html file `index.html` and the css file `main.css`.
+3) Get a [netlify account](https://app.netlify.com/signup) (FREE AND EASY!!! YAY!)
+  * While signing up for Netlify, it will ask you to drop in the files for your site. Drop a folder containing `index.html` and `main.css`.
+4) Follow the link they give you... and BAM! Up on the world wide web.
