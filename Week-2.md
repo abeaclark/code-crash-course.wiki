@@ -3,6 +3,7 @@ TO BE UPDATED!!!
 # Week 2
 * [Psuedocode](#psuedocode)
 * [Introduction to Object-oriented programming](#introduction-to-object-oriented-programming)
+* [Single-purpose Functions](#single-purpose-functions)
 * [Build command-line programs](#build-command-line-programs)
 * [Introduction to databases and ORMs](#introduction-to-databases-and-orms)
 * [Design Basics](#design-basics)
@@ -117,6 +118,53 @@ cow.make_moo_sound()
 
 #### References:
 * https://www.udacity.com/wiki/classes
+
+## Single-purpose Functions
+Code that is easily readable and reusable is extremely important. It is likely that code you write today will be edited a year from now by someone who has no idea how it is structured. Clearly-named, single-purpose functions can be a powerful tool to aid code readability and reuse. It also helps to keep you code [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
+
+Take the following example:
+```
+from random import randint
+def new(data):
+  user = {}
+
+  username = data['first_name'] + data['last_name']
+  while len(username) < 10
+    username += str(randint(0,9))
+  user.username = username
+
+  is_valid = False
+  if len(data['ssn']) == 9:
+    if data['ssn'][0] == 0:
+      is_valid = True
+
+  user.is_valid = is_valid
+
+  return user
+```
+Compared with:
+```
+from random import randint
+def new_user(data):
+  user = {}
+  user.username = create_username(data)
+  user.is_valid = validate_user(data)
+  return user
+
+def create_username(data)
+  username = data['first_name'] + data['last_name']
+  while len(username) < 10
+    username += str(randint(0,9))
+  return username
+
+def validate_user(data)
+  is_valid = False
+  if len(data['ssn']) == 9:
+    if data['ssn'][0] == 0:
+      is_valid = True
+
+  return is_valid
+```
 
 ## Build command-line programs
 The command line is a simple interface, which makes it great for experimenting with new code concepts. Here is an example script to show you how you can work with the command line:
