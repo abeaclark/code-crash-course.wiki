@@ -220,7 +220,8 @@ while not exit:
 ```
 Without running the file, can you trace the code to understand how it will progress? Now, run the program and see if you were right!
 
-Now it's your turn. 
+Now it's your turn.
+
 :white_check_mark: Using your new Object Oriented Programming skills, create a program that is a basic CRM for a business. It should do the following:
 * Have classes internally to represent Employees and Customers
 * Employees should have a `name`, `ssn`, `annual_salary`
