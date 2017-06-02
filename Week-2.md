@@ -166,6 +166,10 @@ def validate_user(data)
   return is_valid
 ```
 
+Which is easier to read? Why?
+
+Strive to keep your functions as simple as possible. Name them things that make sense and describe the specific action. When you get good at this, reading your code become incredibly easy!
+
 ## Build command-line programs
 The command line is a simple interface, which makes it great for experimenting with new code concepts. Here is an example script to show you how you can work with the command line:
 ```
