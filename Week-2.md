@@ -5,7 +5,6 @@ TO BE UPDATED!!!
 * [Introduction to Object-oriented programming](#introduction-to-object-oriented-programming)
 * [Single-purpose Functions](#single-purpose-functions)
 * [Build command-line programs](#build-command-line-programs)
-* [Introduction to databases and ORMs](#introduction-to-databases-and-orms)
 * [Design Basics](#design-basics)
 * [Introduction to HTML and CSS](#introduction-to-html-and-css)
 * [Your first static site](#your-first-static-site)
@@ -39,6 +38,10 @@ for price in prices:
 return lowest
 ```
 -----
+
+:white_check_mark: Practice: How would you psuedocode the following problems?
+* You have a list of first names and a list of last names. Create every possible combination.
+* You have a list of random numbers. Organize them from least to greatest.
 
 Resources:
 * https://www.khanacademy.org/computing/computer-programming/programming/good-practices/p/planning-with-pseudo-code
@@ -116,6 +119,10 @@ cow.make_moo_sound()
 # => 'MooOOooOO!'
 ```
 
+:white_check_mark: Practice: Design classes to represent the following scenarios (Can do in psuedocode, python, or both!)
+* You own a farm. You have an orchard, livestock, equipment, and workers to keep track of.
+* You are creating a video game with different characters. Each may have some similar and some different abilities / attributes.
+
 #### References:
 * https://www.udacity.com/wiki/classes
 
@@ -165,10 +172,11 @@ def validate_user(data)
 
   return is_valid
 ```
-
-Which is easier to read? Why?
-
 Strive to keep your functions as simple as possible. Name them things that make sense and describe the specific action. When you get good at this, reading your code become incredibly easy!
+
+:white_check_mark: Do the following:
+* Consider: Why is the second example easier to read?
+* Create a function that will print the lyrics to [YMCA](http://www.azlyrics.com/lyrics/villagepeople/ymca.html). Try to keep your code [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) as much as is reasonable. Make the code readable.
 
 ## Build command-line programs
 The command line is a simple interface, which makes it great for experimenting with new code concepts. Here is an example script to show you how you can work with the command line:
@@ -212,7 +220,8 @@ while not exit:
 ```
 Without running the file, can you trace the code to understand how it will progress? Now, run the program and see if you were right!
 
-Now it's your turn. Using your new Object Oriented Programming skills, create a program that is a basic CRM for a business. It should do the following:
+Now it's your turn. 
+:white_check_mark: Using your new Object Oriented Programming skills, create a program that is a basic CRM for a business. It should do the following:
 * Have classes internally to represent Employees and Customers
 * Employees should have a `name`, `ssn`, `annual_salary`
 * Customers should have a `name`, `email`, `credit_card_number`
@@ -222,8 +231,9 @@ This is a relatively challenging assignment. Take a few minutes to strategize / 
 * Could you benefit from class inheritance?
 * What can you learn from the code above?
 * How can you store data? (An array would be a good option)
+* How can you use code structures like loops?
+* How can you organize your code so that it is readable and clear?
 
-## Introduction to databases and ORMs
 ## Design Basics
 ## Introduction to HTML & CSS
 HTML and CSS are basic elements to web development. HTML controls the content of the page, css controls the styling.
@@ -282,8 +292,37 @@ In the css, you will notice a few things:
 ## Your first static site
 Let's be honest, you want to make something cool. Lets start with your personal site. When we are done, we'll have your site up on the web so you can show it off.
 
-1) Come up with a basic design for your site (I recommend a single page for now)
-2) Code the design using HTML and CSS. Call the file html file `index.html` and the css file `main.css`.
+:white_check_mark: Do the Following:
+1) Come up with a basic design for your site (I recommend a single page for now). Here are [some examples](https://onepagelove.com/gallery/personal) to give you inspiration.
+2) Code the design using HTML and CSS. Call the file html file `index.html` and the css file `main.css`. When you're done you should have something that looks like this:
+
+File Structure:
+```
+my_site/
+  index.html
+  main.css
+```
+index.html:
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="main.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Abe's site</h1>
+      <p>Hello everyone!</p>
+    </div>
+  </body>
+</html>
+```
+main.css
+```
+.container {
+  background-color: 'blue';
+}
+```
 3) Get a [netlify account](https://app.netlify.com/signup) (FREE AND EASY!!! YAY!)
   * While signing up for Netlify, it will ask you to drop in the files for your site. Drop a folder containing `index.html` and `main.css`.
 4) Follow the link they give you... and BAM! Up on the world wide web.
