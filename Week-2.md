@@ -245,7 +245,7 @@ Here you’ll find an outline of a very simplified design process:
  
 Today you will take a deeper look at what I’ve identified as the first step in the process, **Jot down overarching goals of product**.
  
-Before starting a project, ask yourself these questions:  
+Before starting any project, ask yourself these questions:  
 
 * What is my end goal of this product?
 
@@ -272,7 +272,7 @@ When you finish making your lists, do the following:
  
 :white_check_mark: Do the following:
 
-* Start paying attention to all the apps, websites, commercials, billboards, and any type of advertisement you have contact with. Your homework is to appreciate them, critique them, write elements down that surprise you, that you hate, that you love. Start noticing how design is part of your day to day life. Because it is everywhere, and we can learn from it. It’ll make your product better.
+* Start paying attention (!!!)  to all the apps, websites, commercials, billboards, and any type of advertisement you have contact with. Your homework is to appreciate them, critique them, write elements down that surprise you, that you hate, that you love. Start noticing how design is part of your day to day life. Because it is everywhere, and we can learn from it. It’ll make your product better.
   
 * Subscribe to [Sidebar](http://sidebar.io/)  
 * Check out [52 Weeks of UX](http://52weeksofux.com/tagged/week_1)
