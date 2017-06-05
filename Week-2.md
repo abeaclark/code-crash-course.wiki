@@ -1,5 +1,3 @@
-TO BE UPDATED!!!
-
 # Week 2
 * [Psuedocode](#psuedocode)
 * [Introduction to Object-oriented programming](#introduction-to-object-oriented-programming)
