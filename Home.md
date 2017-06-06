@@ -27,6 +27,7 @@ The goal of this course is to lay a foundation for someone who has little to no 
   - Introduction to HTML & CSS
   - Your first static site
   - Deploy a static site
+  - Debugging techniques
 * Week 3
   - Code Hygiene (Keep it clean)
   - Database design
@@ -35,33 +36,32 @@ The goal of this course is to lay a foundation for someone who has little to no 
   - Anatomy of a Web App
   - Your first Web App
 * Week 4
+  - camelCase and snake_case
   - Javascript
-  - Python Review
-  - Deploy a Web App
+  - jquery
+  - Migrations
 * Week 5
   - Designing a REST API
   - Writing tests
+  - Secrets Management
   - Integrating with external APIs
 * Week 6
+  - Encryption
+  - Intro to dns
+  - sdks
+  - oauth
+* Week 7
+  - React
+  - regex
+  - ngrok
+  - webhooks
+* Week 8
+  - React (cont.)
+  - Makefiles
+  - Cron
+* Week 9
+  - How the web works
   - Algorithms
-  - Review
-
-TO INCLUDE: 
-* regex
-* dotenv / key management
-* how the web works
-* intro to dns
-* sdks
-* jquery
-* ngrok
-* webhooks
-* oauth
-* Encryption
-* Migrations
-* Cron
-* camelCase and snake_case
-* Makefiles
-* Debugging techniques
 
 
 
