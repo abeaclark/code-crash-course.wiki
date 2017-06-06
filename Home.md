@@ -47,12 +47,21 @@ The goal of this course is to lay a foundation for someone who has little to no 
   - Review
 
 TO INCLUDE: 
-regex
-dotenv / key management
-how the web works
-intro to dns
-sdks
-jquery
+* regex
+* dotenv / key management
+* how the web works
+* intro to dns
+* sdks
+* jquery
+* ngrok
+* webhooks
+* oauth
+* Encryption
+* Migrations
+* Cron
+* camelCase and snake_case
+* Makefiles
+
 
 
 
