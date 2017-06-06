@@ -1,12 +1,11 @@
 # Week 3
-* [Code Hygiene](code-hygiene)
-* [Database Schema Design](database-schema-design)
-* [SQL](sql)
-* [ORMs](orms)
-* [System Organization and Environments](system-organization-and-environments)
-* [Anatomy of a Web App](anatomy-of-a-web-app)
-* [Your first Web App](your-first-web-app)
-* [Code Hygiene](code-hygiene)
+* [Code Hygiene](#code-hygiene)
+* [Database Schema Design](#database-schema-design)
+* [SQL](#sql)
+* [ORMs](#orms)
+* [System Organization and Environments](#system-organization-and-environments)
+* [Anatomy of a Web App](#anatomy-of-a-web-app)
+* [Your first Web App](#your-first-web-app)
 
 ## Code Hygiene
 We previously talked about keeping your code clean by using single-purpose functions as much as is reasonable. Now, let's talk about code formatting. Just like we have rules for indentation, spacing, etc. in English, coding languages also have these rules. Each language has different guidelines.
