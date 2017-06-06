@@ -46,3 +46,13 @@ The goal of this course is to lay a foundation for someone who has little to no 
   - Algorithms
   - Review
 
+TO INCLUDE: 
+regex
+dotenv / key management
+how the web works
+intro to dns
+sdks
+jquery
+
+
+
