@@ -291,7 +291,92 @@ exit()
 deactivate
 ```
 
-
-
 ## Anatomy of a Web App
+Things are getting exciting. We are going to build our first web app. Last week you deployed some static HTML an CSS. A web app is different because it is hooked up to a database, can serve dynamic content, and do lots of other cool things.
+
+[Django](https://www.djangoproject.com/start/) is the framework we will use to build our web app. It is based on python. Out of the box, it comes with lots features that make it fast to build a functioning web app.
+
+Let's install Django in the global scope so that you can access it's command-line tool to create a new project
+```
+cd ~/projects
+# pip3 is the package manager for python3, since we'll be using python3 for django, let's install it with pip3
+pip3 install Django
+```
+
+Great. Now you can access the Django [cli](https://en.wikipedia.org/wiki/Command-line_interface). We'll use it to initiate a new Django project:
+
+```
+# the name of our project is `first_django_app`
+django-admin startproject first_django_app
+
+# now, if you use the `ls` command, you will see a new directory called `first_django_app`
+ls
+
+# let's take a look inside
+cd first_django_app
+
+# before we forget, let's create a virtual environment for our new project and activate it
+virtualenv -p python3 venv
+source venv/bin/activate
+
+# We'll need to reinstall Django in the local scope so that the app has access to it
+pip install django
+
+# Let's also create a requirements.txt file to track our dependencies
+touch requirements.txt
+
+# Let's write all currently installed packages to our requirements.txt file
+# This command is super handy, you should update your requirement.txt file whenever you 
+# install a new package (sad that it doesn't do it for you!)
+pip freeze > requirements.txt
+```
+
+Great, we're setup to see this thing run. Do the following:
+```
+python manage.py runserver
+```
+You should see an output like this:
+```
+$ python manage.py runserver
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 13 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, auth, contenttypes, sessions.
+Run 'python manage.py migrate' to apply them.
+
+June 06, 2017 - 20:14:29
+Django version 1.11.2, using settings 'first_django_app.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+```
+You probably noticed the warning message. We'll need to take care of that, but first, let's see if our web server is running!
+
+Go to [http://localhost:8000](http://localhost:8000).
+
+You should see a default Django page confirming that your web server is running. Congrats!
+
+Now, let's dive under the hood and start getting familiar with the code that was generated for us.
+```
+# You should have configured the subl shortcut during the setting up your dev machine step
+# The period means "current directory". This command opens the current directory file structure
+# in a sublime text editor
+subl .
+```
+Great, now you should have Sublime open with a folder structure that looks something like this:
+
+```
+first_django_app/
+  first_django_app/
+    __init__.py
+    settings.py
+    urls.py
+    wsgi.py
+  venv/
+  db.sqlite3
+  manage.py
+  requirements.txt
+```
+
+
 ## Your first Web App
