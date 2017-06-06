@@ -3,7 +3,7 @@
 * [Database Schema Design](database-schema-design)
 * [SQL](sql)
 * [ORMs](orms)
-* [Environments](environments)
+* [System Organization and Environments](system-organization-and-environments)
 * [Anatomy of a Web App](anatomy-of-a-web-app)
 * [Your first Web App](your-first-web-app)
 * [Code Hygiene](code-hygiene)
@@ -191,7 +191,80 @@ user.delete()
 ```
 The most commonly used functions of most Apps are [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete).
 
-## Environments
+## System Organization and Environments
+The filesystem of a computer is divided into a tree. When you type `cd` into your terminal, it takes you to `~` directory, which is like home base. From there, if you type `ls`, you'll see `Desktop`, `Downloads`, etc.
+
+As a programmer, you're going to have lots of projects. I recommend making a `projects` folder at your root directory level:
+```
+cd
+mkdir projects
+```
+Then, you can make folders inside the projects folder for each of your individual projects. This is nice, because wherever you are in the terminal, you can always just type `cd ~/projects` and you are back in your projects folder.
+
+Computers also have the concept of Environments. Environments describe what is available to a program running in a certain scope. For now, let's focus on two scopes: global and local.
+
+Your computer has lots of programs installed at the global scope (You installed homebrew, for example, in the global scope). This means, no matter what folder you go into, you will be able to use the `brew` command in your terminal.
+
+When you install packages for your specific projects, however, you want to install these in the local scope. Why? Here are a few reasons:
+* At some point you will have many projects that use the same packages. One project may be configured to use version `2.1` of a package and another project may be configured to use version `3.2`. If you have the package installed in the global scope, both projects are required to have the same version number
+* When you deploy your applications on the cloud, you will need to tell the could provider all of the dependencies your app has, so that the computer in the cloud can install them before running your app. Installing dependencies in the local scope for your projects also helps you keep a list of all of the dependencies of your app.
+
+Different package managers handle the installation of packages in different ways. Let's look at `npm` and `pip`.
+
+#### npm
+npm is the package manager for node.js (javascript). The command to install a package and save it to your dependencies file (`package.json`) looks like this:
+```
+npm install -save <PACKAGE NAME>`
+```
+By default, this command installs the package in the local scope. It saves the files associated with the downloaded packages in a folder called `node_modules`. These packages are only accessible in the current directory.
+
+If you do want to install a package in the global scope, then you need to add a flag like this:
+```
+npm install -g -save <PACKAGE NAME>`
+```
+
+#### pip
+pip is the package manager for python. By default, it installs packages in the global scope. As we learned earlier, this will start to cause problems if there are multiples of the same package required in the global scope.
+
+For python projects, you should always use something called `virtualenv`. This stands for "Virtual Environment". Essentially, it makes `pip` believe that your current directory is the global scope, and it installs packages there.
+
+`virtualenv` and `pip` are a bit more complicated to use than `npm`, so here are a few important commands. We'll assume we are setting up a new python project:
+
+```
+# go to your projects directory
+cd ~/projects
+
+# create a new directory for your project
+mkdir test_project
+
+# initialize the project with a virtualenv
+# the `-p python3` flag means we want to use python3 for the project (2.7 is installed by default on your mac)
+# venv is the name of the virtual environment you are creating
+virtualenv -p python3 venv
+
+# Now, when you type `ls` you should see a new directory called `venv`
+ls
+
+# Now we need to activate the virtual environment
+source venv/bin/activate
+
+# Now we are working in a virtual env, so we can install python dependencies!
+pip install pyjokes
+
+# Start up the python REPL to test out this package
+python
+
+# Now test it out
+pyjokes.get_joke()
+
+# You probably didn't laugh, that's ok. Exit the REPL
+exit()
+
+# Let's practice exiting your virtual Environment. To get back into it, we'll need to use the `source` command from above
+
+deactivate
+```
+
 
 
 ## Anatomy of a Web App
