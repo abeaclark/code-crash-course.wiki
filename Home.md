@@ -61,6 +61,7 @@ TO INCLUDE:
 * Cron
 * camelCase and snake_case
 * Makefiles
+* Debugging techniques
 
 
 
