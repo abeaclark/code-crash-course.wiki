@@ -223,6 +223,30 @@ If you do want to install a package in the global scope, then you need to add a 
 npm install -g -save <PACKAGE NAME>`
 ```
 
+Let's practice with npm:
+```
+# create a package.json to track your packages
+touch package.json
+
+# install your first package, and save it to your package.json
+npm install one-liner-joke --save
+
+# You should now see a directory called `node_modules`
+ls
+
+# open the javascript REPL
+node
+
+# import the package and assign it to a variable
+var oneLinerJoke = require('one-liner-joke');
+
+# use the package
+oneLinerJoke.getRandomJoke()
+
+# exit the javascript REPL
+<control> c <control> c
+```
+
 #### pip
 pip is the package manager for python. By default, it installs packages in the global scope. As we learned earlier, this will start to cause problems if there are multiples of the same package required in the global scope.
 
@@ -242,10 +266,10 @@ mkdir test_project
 # venv is the name of the virtual environment you are creating
 virtualenv -p python3 venv
 
-# Now, when you type `ls` you should see a new directory called `venv`
+# When you type `ls` you should see a new directory called `venv`
 ls
 
-# Now we need to activate the virtual environment
+# We need to activate the virtual environment
 source venv/bin/activate
 
 # Now we are working in a virtual env, so we can install python dependencies!
@@ -253,6 +277,9 @@ pip install pyjokes
 
 # Start up the python REPL to test out this package
 python
+
+# Import the package into your current REPL session
+import pyjokes
 
 # Now test it out
 pyjokes.get_joke()
