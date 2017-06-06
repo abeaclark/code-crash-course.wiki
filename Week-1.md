@@ -93,7 +93,8 @@ Work through these tasks:
 Software development makes use of lots of tools that don't come standard on most computers. Many tutorials you will find will say things like "install git", "use brew to install the cli", or something similar. It is easiest if you can set up many of these things up front, that way you are ready when you need them.
 
 :white_check_mark: Follow [this guide](https://github.com/nicolashery/mac-dev-setup) if you are a Mac user.
-*NOTE: Feel free to skip: Consolas, Vim, IPython, Numpy and Scipy, MySQL Workbench, LESS, MongoDB, Redis, Elastic Search*
+* NOTE: Feel free to skip: Consolas, Vim, IPython, Numpy and Scipy, MySQL Workbench, LESS, MongoDB, Redis, Elastic Search*
+* NOTE: To install some programs, you will need to type in your system password. When you type it in, it will not appear in the terminal (to protect your privacy), but it is working. 
 
 ## Introduction to Software Packages
 Thank goodness, you don't have to start from scratch every time you write software. Developers have written and published lots of tools to help you along the way. Lots of times, for simple projects you can simple string together pieces of code that others have written!
