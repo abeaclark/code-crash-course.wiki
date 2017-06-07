@@ -92,7 +92,7 @@ Work through these tasks:
 
 Software development makes use of lots of tools that don't come standard on most computers. Many tutorials you will find will say things like "install git", "use brew to install the cli", or something similar. It is easiest if you can set up many of these things up front, that way you are ready when you need them.
 
-:white_check_mark: Follow [this guide](https://github.com/nicolashery/mac-dev-setup) if you are a Mac user.
+:white_check_mark: Follow [this guide](https://github.com/nicolashery/mac-dev-setup/tree/2.0) if you are a Mac user.
 * NOTE: Feel free to skip: Consolas, Vim, IPython, Numpy and Scipy, MySQL Workbench, LESS, MongoDB, Redis, Elastic Search*
 * NOTE: To install some programs, you will need to type in your system password. When you type it in, it will not appear in the terminal (to protect your privacy), but it is working. 
 
