@@ -34,12 +34,14 @@ The goal of this course is to lay a foundation for someone who has little to no 
   - SQL
   - Introduction to Javascript
   - Anatomy of a Web App
+  - Migrations
   - Your first Web App
 * Week 4
+  - templating languages
   - camelCase and snake_case
+  - JSON & YAML
   - Javascript
   - jquery
-  - Migrations
 * Week 5
   - Designing a REST API
   - Writing tests
