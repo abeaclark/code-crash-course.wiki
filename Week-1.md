@@ -102,7 +102,7 @@ Software development makes use of lots of tools that don't come standard on most
   - `brew install pyenv`
   - `.bash_profile` is located in your home directory. (you can get there by typing `cd`). Open it by typing `open .bash_profile`. 
   - Paste this code somewhere in your bash profile: `if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi`
-  - `pyenv instal 3.6.0`
+  - `pyenv install 3.6.0`
   - `pyenv global 3.6.0` This sets our global python version
   - Note, pyenv also installed a program called `pip` that is used to download python packages
 * Install virtualenv. `brew install virtualenv`
