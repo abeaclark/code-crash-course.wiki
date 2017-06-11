@@ -316,7 +316,9 @@ ls
 cd first_django_app
 
 # before we forget, let's create a virtual environment for our new project and activate it
-virtualenv -p python3 venv
+# Subsitute your user name for <USER_NAME>
+# If you don't know your user name, type this command `cd && cd .. && ls`. You should see it there.
+virtualenv -p /Users/<USER_NAME>/.pyenv/versions/3.6.0/bin/python3.6 venv
 source venv/bin/activate
 
 # We'll need to reinstall Django in the local scope so that the app has access to it
@@ -377,6 +379,35 @@ first_django_app/
   manage.py
   requirements.txt
 ```
+Follow along by looking at the code in each file while I describe their use below:
+**__init__.py**:
+In Django, each folder is also a `module`. This file, initializes the module. Many times, it will be blank. Wait... why do we need a blank file? Well, this signals to Django that we want the contents of the folder structure to be accessible to the app. It gives us some handy shortcut, like when we are importing code into separate files, we can write is as `import first_django_app.urls.py` instead of having to go and find that file in our filesystem. You can do interesting things with these files, but for now just know that you need it in every new folder you make in a Django app!
 
+**settings.py**:
+This file holds the global settings for your app. Lets look at some of the important pieces:
+* DEBUG - This toggles whether a "Stack Trace" will be shown when there is an error in your app. For example, if you go to a url of your app, and something goes wrong in the code, it will display useful debugging information about where the error occurred, and what the environment was like at the time. It is very important that this is turned off when you deploy your app, otherwise the world will be able to access sensitive information.
+
+* INSTALLED_APPS - This allows you to control which "apps" you are using in your django project. For now, we'll stick with the basic config.
+
+* MIDDLEWARE_CLASSES - When your server receives requests from the web (for example, someone types in your url), your server automatically does a series of security checks and other operations, like formatting the data. These functions are called `middleware`. The items in this list are the middleware layers Django uses by default.
+
+* TEMPLATES - Django is capable of sending back HTML, CSS, and other assets when a user requests a url. By default, Django uses templates to define what to send back to the user.
+
+* DATABASES - By default, Django uses a database called sqlite3. This is a basic, lightweight database. It won't work for production, but it works for quick testing. Other common options are postgres or mysql. If you wanted to use one of those databases, you would change the configuration here.
+
+**urls.py**:
+This file controls which `routes` are exposed to the world, and what code should be executed when a user requests a route. A route is just a url, in a specific pattern. For example, `www.mysite.com/info`, will lead to a different page than `www.mysite.com/pricing`.
+
+The first argument in each url is a regex (a function that will identify specific patterns) that will match the correct route. The second argument is a mapping of where to find the code to execute when the pattern is matched.
+
+So, for `www.mysite.com/pricing`, you will need a url function like this `url(r'^pricing/', <CODE_LOCATION>)` where code location is the code you want executed. That code should return the response you want to show to a user when they visit that url.
+
+**wsgi.py** - We'll skip this for now, this file is used when you deploy the app.
+
+**manage.py** - This file give you access to lots of commands that django comes with out of the box. You run commands by typing `python manage.py <COMMAND_NAME>` in the terminal. You already used one of these commands when you ran the server: `python manage.py runserver`. Other helpful command we will use include: `makemigrations`, `migrate`, `shell`.
+
+**db.sqlite3** - Remember how we said sqlite3 is a lightweight db, not used for production. This file is where that database saves it's data. It will be a binary file, so you can't really read it.
+
+**requirements.txt** - You should already know what this file does, it tracks the packages installed in your app. You can manually update it with `pip freeze > requirements.txt`
 
 ## Your first Web App
