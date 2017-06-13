@@ -72,6 +72,11 @@ If at any point you think that an activity, link, reading, etc. is not helping y
   - How the web works
   - Algorithms
 
-
+TO ADD:
+  - MVC
+  - Postman (request types)
+  - Admin interface
+  - Imports
+  - 
 
 
