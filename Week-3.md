@@ -433,6 +433,7 @@ create a folder and file for our template:
 ```
 mkdir jokes/templates
 touch jokes/templates/home.html
+
 ```
 We're going to need the jokes package from earlier
 ```
@@ -461,7 +462,31 @@ class Home(View):
 * We define a dictionary called `context`. These are all of the variables we want to have access to inside of our template.
 * The template is rendered using the `render` function provided by django.
 
-Try it out!
+Add this view to our `urls.py` file. You need to import `Home` from `jokes.views`:
+```
+from django.conf.urls import url
+from django.contrib import admin
+from jokes.views import Home
+
+urlpatterns = [
+    url(r'^admin/', admin.site.urls),
+    url(r'^', Home.as_view()),
+]
+```
+
+Update your `settings.py` so that it knows you added a new app to your project. Remember the variable you saw in `settings.py` called `INSTALLED_APPS`? Let's add the name of our new app to the end of the list. Mine looks like this:
+```
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'jokes',
+]
+```
+Now, try it out!
 ```
 python manage.py runserver
 ```
@@ -569,7 +594,84 @@ We need to make our local git aware of the remote heroku server. We doe this by 
 ```
 git remote add heroku <YOUR GIT URL>
 ```
+When we run our server locally, we use `python manage.py runserver`. Heroku needs to know how to run our code when we upload it. For that, heroku asks that we create a file called "Procfile". Create that file in your project directory:
+```
+touch Procfile
+```
+Now, let's put in the command to run the server that heroku will run. Add this to your `Procfile`:
+```
+web: python manage.py runserver "0.0.0.0:$PORT"
+```
 Great, now we just need to "push" our latest code up to heroku. In this example, `heroku` is the name of the remote we want to push to, and `master` is the git branch we are pushing.
 ```
 git push heroku master
+```
+You likely got an error readout. Read it through and try to determine what the problem was. What would you google to try to figure out how to overcome this?
+
+One part of my error that stood out is: 
+> django.core.exceptions.ImproperlyConfigured: You're using the staticfiles app without having set the STATIC_ROOT setting to a filesystem path.
+
+I googled that error and found that i need to add some lines to my `settings.py` file to make it work.
+
+But, then I read more in the error and saw that you can turn off static collection on heroku. Static files are things like images that you may need to use in your app, but that are not dynamic. In our case, we're not using any photos, so let's just disable static collection
+
+The error message told me to run this. Let's try it.
+```
+heroku config:set DISABLE_COLLECTSTATIC=1
+```
+Now try pushing to heroku again to see what happens:
+```
+git push heroku master
+```
+Hey, looks like it worked! Let's go to the url and see (visit the url that heroku gave you when you typed `heroku create`). If you can't remember the url, try this:
+```
+heroku domains
+```
+You should see it listed there.
+
+Alternatively, you can simply type this in the terminal:
+```
+heroku open
+```
+
+When you visit it, you will see an error message. Darn. But, it says "check your logs for details". Let's do that:
+```
+heroku logs
+```
+
+I see something like: 
+> at=error code=H14 desc="No web processes running" method=GET path="/favicon.ico" host=thawing-woodland-65133.herokuapp.com request_id=ea333b95-4160-4aa5-97a1-88374e2d333d fwd="96.68.172.161" dyno= connect= service= status=503 bytes= protocol=http
+
+So I googled "No web processes running django heroku". It seems like other developers have needed to run this code. It essentially allocates 1 machine to run your app. 
+```
+heroku ps:scale web=1
+```
+
+Now try again... Still an error. Let's look back at the logs. Mine have a line that says something like this:
+```
+2017-06-15T22:16:58.029668+00:00 app[web.1]: ImportError: No module named jokes
+```
+This is because we forgot an important step! We added a package to our django project, but didn't record it in our `requirements.txt` file. Heroku only installs what we have specified in our requirements.txt file, so it has no idea that we need the module called jokes! 
+
+Do you remember the command to run to update our `requirements.txt` file?
+```
+pip freeze > requirements.txt
+```
+Make sure you now add and commit this to git
+```
+git add .
+git commit -m "add jokes module to requirements.txt"
+```
+Great, try to deploy again and see what happens
+```
+git push heroku master
+```
+Now you should see a Django error at the page. Yay! (This means that django launched successfully!)
+
+My error says:
+> DisallowedHost at /
+
+Django helps to make sure your site can only run at domains you intent. In your settings.py file, there is a setting called `ALLOWED_HOSTS`. By default it is empty. Change it too look like the following. The asterisk means allow any host (you can change later for better security)
+```
+ALLOWED_HOSTS = ['*']
 ```
