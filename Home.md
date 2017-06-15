@@ -43,6 +43,7 @@ If at any point you think that an activity, link, reading, etc. is not helping y
   - Anatomy of a Web App
   - Migrations
   - Your first Web App
+  - Deploy your Web App
 * Week 4
   - templating languages
   - camelCase and snake_case
