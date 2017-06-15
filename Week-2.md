@@ -218,6 +218,18 @@ while not exit:
 ```
 Without running the file, can you trace the code to understand how it will progress? Now, run the program and see if you were right!
 
+To run the code, save it to a file called test.py (note, `.py` signifies that it is a python file). Then to run it, go to where you saved it in your directory, type `python test.py`. Here is the full example, assuming I save the code as test.py on my Desktop:
+```
+# This brings you back to your home directory
+cd
+
+# Move to Desktop directory
+cd Desktop
+
+# Run the file
+python test.py
+```
+
 Now it's your turn.
 
 :white_check_mark: Using your new Object Oriented Programming skills, create a program that is a basic CRM for a business. It should do the following:
