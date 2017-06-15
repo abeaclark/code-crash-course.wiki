@@ -520,3 +520,56 @@ Save and refresh. A new joke!
 
 Refresh again, another new joke! You just created a dynamic website. Nice!
 
+## Deploy your Web App:
+Right now, only people on our local machine can see these jokes. Let's share with the world. We will use a service called Heroku to deploy our web app. Heroku has a free tier. Essentially they shut off your server when you're not using it to save money. This makes it take several seconds to respond when you first request a page, but after that it works great!
+
+Before you can use Heroku, you need to [create an account](https://signup.heroku.com/login). Do that now. You may be asked for a credit card, but you will not be charged unless you elect to have a non-free plan.
+
+Heroku actually uses a cli to control their deployments. Let's download it.
+```
+brew install heroku
+```
+Now, we need to "log in" to the local cli. This command will ask for your credentials. When you type in your password, you won't see it, but it is working. Press enter when you are done.
+```
+heroku login
+```
+Great. Now we are authenticated. You should have seen a name (mine was "thawing-woodland-65133") and a url (mine was https://thawing-woodland-65133.herokuapp.com/).
+You should have also seen a git address (mine was https://git.heroku.com/thawing-woodland-65133.git). This is because heroku used git to deploy.
+
+This means we need to initiate git for our project. It's simple:
+```
+git init
+```
+Take a look at what files are ready to be committed to git
+```
+git status
+```
+Some of these files we don't want to track in git. Why? Well, some of them can be created each time you run the program, so it is a waste of space and distracting to check them into git. To handle this, we create a file called `.gitignore` (like git ignore, but all one word) in the base directory of our project. Then, we write the file or folder names or paths that we want to exclude from git.
+```
+touch .gitignore
+```
+Open sublime and edit your new `.gitignore` file. Add a line for `venv/` since we don't want to check in our virtual environment (all you have to do is type `venv/` and save). The trailing slash let's git know it is a directory.
+
+**.gitignore:** 
+```
+venv/
+```
+Now, check the status again
+```
+git status
+```
+You should see that `venv/` is no longer in the list of files ready to be staged.
+
+Then, add and commit our current code:
+```
+git add .
+git commit -m "initial commit"
+```
+We need to make our local git aware of the remote heroku server. We doe this by adding a remote. You should use the git url you saw when you ran `heroku create` for this variable: `<YOUR GIT URL>`.
+```
+git remote add heroku <YOUR GIT URL>
+```
+Great, now we just need to "push" our latest code up to heroku. In this example, `heroku` is the name of the remote we want to push to, and `master` is the git branch we are pushing.
+```
+git push heroku master
+```
