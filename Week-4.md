@@ -170,6 +170,72 @@ After coding for a few weeks now, you have probably noticed that code employs so
 In python, variables are written in `snake_case`, and classes are written in `PascalCase`.
 In javascript, typically everything is written in `camelCase`.
 
-## JSON and YAML
+## JSON, YAML, XML
+There are several ways to represent data in a coded form. JSON, YAML, and XML are three of the most prevalent. The goal of each is generally the same, provide a way to type in data that can be interpreted by other programs. They are a standardized way of communicating in code. Here are a few snippets to show what each looks like:
+
+**JSON:**
+```
+{
+  "user": {
+    "id": "12345",
+    "firstName": "Art",
+    "address": {
+      "streetAddress": "444 Row St",
+      "state": "WA",
+      "zipCode": 39489
+    },
+    "transactions": [
+      {"value": 45.34, "itemId": "2345"},
+      {"value": 30.22, "itemId": "3456"},
+      {"value": 20.00, "itemId": "4567"}
+    ]
+  }
+}
+```
+
+**XML:**
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<user>
+  <id>12345</id>
+  <firstName>Art</firstName>
+  <address>
+    <streetAddress>444 Row St</streetAddress>
+    <state>WA</state>
+    <zipCode>39489</zipCode>
+  </address>
+  <transactions>
+    <value>45.34</value>
+    <itemId>2345</itemId>
+  </transactions>
+  <transactions>
+    <value>30.22</value>
+    <itemId>3456</itemId>
+  </transactions>
+  <transactions>
+    <value>20</value>
+    <itemId>4567</itemId>
+  </transactions>
+</user>
+```
+**YAML:**
+```
+---
+user:
+  id: '12345'
+  firstName: Art
+  address:
+    streetAddress: 444 Row St
+    state: WA
+    zipCode: 39489
+  transactions:
+  - value: 45.34
+    itemId: '2345'
+  - value: 30.22
+    itemId: '3456'
+  - value: 20
+    itemId: '4567'
+```
+
 ## Javascript
 ## Jquery
