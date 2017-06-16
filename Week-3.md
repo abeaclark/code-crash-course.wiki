@@ -675,3 +675,9 @@ Django helps to make sure your site can only run at domains you intent. In your 
 ```
 ALLOWED_HOSTS = ['*']
 ```
+
+Add and Commit your code. Then push to heroku. It should work!
+
+You have just deployed a dynamic web app that will show a different joke every time you refresh. Congrats!
+
+
