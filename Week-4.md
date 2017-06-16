@@ -221,8 +221,8 @@ There are several ways to represent data in a coded form. JSON, YAML, and XML ar
 </user>
 ```
 **YAML:**
-```
 * This is completely based on spacing, so tabs and spaces before an item matter
+```
 ---
 user:
   id: '12345'
