@@ -77,7 +77,26 @@ context = {
 ```
 Take a look at the data. You'll notice that it includes a few characteristics about the user, as well as a list of past transactions. Let's plug this data into our template using django's templating language. Then we can talk about what each part does.
 ```
+<!DOCTYPE html>
+<html>
+  <body>
+    <div>
+      Bluefin Retail
+    </div>
+    <h1>Welcome, {{first_name}}</h1>
+    <p>This is your profile page</p>
+    <p>Name: {{first_name}} {{last_name}}</p>
+    <p>Phone Number: {{phone_number}}</p>
+    <p>Birthday: {{birthday}}</p>
 
+    <h3>Past Transactions:</h3>
+    <ul>
+    {% for transaction in transactions %}
+      <li>{{transaction['date']}}, {{transaction['value']}}</li>
+    {% endfor %}
+    </ul>
+  </body>
+</html>
 ```
 
 ## camelCase and snake_case
