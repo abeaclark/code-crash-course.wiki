@@ -171,9 +171,11 @@ In python, variables are written in `snake_case`, and classes are written in `Pa
 In javascript, typically everything is written in `camelCase`.
 
 ## JSON, YAML, XML
-There are several ways to represent data in a coded form. JSON, YAML, and XML are three of the most prevalent. The goal of each is generally the same, provide a way to type in data that can be interpreted by other programs. They are a standardized way of communicating in code. Here are a few snippets to show what each looks like:
+There are several ways to represent data in a coded form. JSON, YAML, and XML are three of the most prevalent. The goal of each is generally the same, provide a way to type in data that can be interpreted by other programs. They are a standardized way of communicating in code. Here are a few snippets to show what each looks like, along with some common mistakes people make when writing:
 
 **JSON:**
+* You can only use double quotes, not single quotes (`"` is what you want, not `'`)
+* You cannot have trailing commas. This means as the end of an object, let last item will not have a comma after it. Look at `zipCode` as an example.
 ```
 {
   "user": {
@@ -220,6 +222,7 @@ There are several ways to represent data in a coded form. JSON, YAML, and XML ar
 ```
 **YAML:**
 ```
+* This is completely based on spacing, so tabs and spaces before an item matter
 ---
 user:
   id: '12345'
@@ -236,6 +239,8 @@ user:
   - value: 20
     itemId: '4567'
 ```
+
+There are many free services online to validate or translate data in these formats. Just google "YAML to XML" or "JSON validator". These can be very helpful when you are starting.
 
 ## Javascript
 ## Jquery
