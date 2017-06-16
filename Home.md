@@ -45,6 +45,7 @@ If at any point you think that an activity, link, reading, etc. is not helping y
   - Your first Web App
   - Deploy your Web App
 * Week 4
+  - MVC Framework
   - templating languages
   - camelCase and snake_case
   - JSON & YAML
@@ -74,7 +75,6 @@ If at any point you think that an activity, link, reading, etc. is not helping y
   - Algorithms
 
 TO ADD:
-  - MVC
   - Postman (request types)
   - Admin interface
   - Imports
