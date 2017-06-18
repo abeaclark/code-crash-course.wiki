@@ -4,6 +4,7 @@
 * [camelCase and snake_case](#camelcase-and-snakecase)
 * [JSON and YAML](#json-and-yaml)
 * [Javascript](#javascript)
+* [The DOM](#the-dom)
 * [Jquery](#jquery)
 
 ## MVC Framework
@@ -291,5 +292,8 @@ Node is what is used for javascript running outside of the browser. For example,
 If you try to type `window` or `document` in the node runtime, you will notice that you don't have access to those variables. They are specific to the browser.
 
 :white_check_mark: Do the [codecademy javascript course](https://www.codecademy.com/learn/learn-javascript)
+
+## The DOM
+
 
 ## Jquery
