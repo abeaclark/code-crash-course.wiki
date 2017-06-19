@@ -1,9 +1,9 @@
 # Week 5
 
-[REST APIs](#rest-apis)
-[Writing tests](#writing-tests)
-[Secrets Management](#secrets-management)
-[Integrating with external APIs](#integrating-with-external-apis)
+* [REST APIs](#rest-apis)
+* [Writing tests](#writing-tests)
+* [Secrets Management](#secrets-management)
+* [Integrating with external APIs](#integrating-with-external-apis)
 
 ## REST APIs
 What is an API? An API is an interface that allows you to interact with another system. We are going to focus on web APIs, which are a series of URL endpoints that create the interface for another website.
