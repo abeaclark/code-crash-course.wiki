@@ -293,6 +293,8 @@ If you try to type `window` or `document` in the node runtime, you will notice t
 
 :white_check_mark: Do the [codecademy javascript course](https://www.codecademy.com/learn/learn-javascript)
 
+:white_check_mark: Spend some time reading [Eloquent Javascript](http://eloquentjavascript.net/) (Scroll down to table of contents, it's free!). Don't feel like you need to finish it right now, but I would devote time to reading it regularly and then use it as a reference for questions.
+
 ## The DOM
 
 Resources:
