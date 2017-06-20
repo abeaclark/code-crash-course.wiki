@@ -1,9 +1,10 @@
 # Week 5
 
 * [REST APIs](#rest-apis)
-* [Writing tests](#writing-tests)
+* [Integrating with APIs](#integrating-with-apis)
 * [Secrets Management](#secrets-management)
-* [Integrating with external APIs](#integrating-with-external-apis)
+* [sdks](#sdks)
+* [Authentication](#authentication)
 
 ## REST APIs
 What is an API? An API is an interface that allows you to interact with another system. We are going to focus on web APIs, which are a series of URL endpoints that create the interface for another website.
@@ -59,10 +60,57 @@ POST /users/<ID>/animals
 NOTE: some APIs, or some parts of APIs will require Authentication. We'll cover this later.
 
 Resources:
-* [Beginners Guide](https://code.tutsplus.com/tutorials/a-beginners-guide-to-http-and-rest--net-16340)
+* [REST Beginners Guide](https://code.tutsplus.com/tutorials/a-beginners-guide-to-http-and-rest--net-16340)
 
-## Writing tests
+## Integrating with APIs
 
 ## Secrets Management
+When building a site, it is very likely that you will need to include sensitive values that you do not want to expose to the world. How do you keep these safe?
 
-## Integrating with external APIs
+Here are some important things to keep in mind
+* And values included in code that will be sent to the client (think an HTML page, javascript frontend app, iOS app, android app, etc.) can be accesses by anyone who downloads/accesses.
+* github is accessible to anyone, so don't check private values into git.
+* The backend is the only safe place to keep secrets
+
+Many APIs will provide you with multiple keys. One will usually be called the `client key` or `public key`. The words client and public let you know that it is ok for this value to be exposed on the frontend. Conversely, if you see `private_key`, `api_key`, `secret_key` or something like this, you should assume it should be safeguarded.
+
+To manage your secret keys while developing locally (on the backend), I recommend something like [dotenv](https://github.com/theskumar/python-dotenv). The basic steps are:
+* Create a file called `.env` in your home directory.
+* Save your secrets in `.env` in the format `SECRET_NAME=SECRET`, with one secret per line
+* Follow the instructions to add code to your project to source the secrets on startup
+* Adjust your `settings.py` file (for django) to get the secret from the environment and set it to a variable in that file
+
+When you want to deploy, services like Heroku have an interface for you to add Environment Variables. This is where you would put the variables that you defined in your `.env` file.
+
+## sdks
+Some APIs can get VERY big. Or, they may have a series of API calls you need to make to accomplish a given task. Or perhaps you call the APIs a lot in your application and you want an easy way to do so. In these cases, finding or writing an sdk makes sense.
+
+What is an sdk? An sdk is code that consumes an API. It is a series of helper methods to make calling the API easier.
+
+For example, in python to call an API to get a story within a project, I may need to do something like this:
+```
+import requests
+base_url = 'https://api.com'
+project_id = '123'
+story_id = 'ABC'
+url = self.base_url + '/projects/' + project_id + '/stories/' + story_id
+story = requests.get(url, headers={'Authorization': 'Token 123123123'})
+return story.json()
+```
+Wouldn't it be annoying to have to write this much code in each place we want to see a list of stories? We should turn this into an sdk function:
+
+```
+import requests
+base_url = 'https://api.com'
+def getStory(project_id, story_id):
+    url = self.base_url + '/projects/' + project_id + '/stories/' + story_id
+    story = requests.get(url, headers={'Authorization': 'Token 123123123'})
+    return story.json()
+```
+Now, anywhere we need to get a story, we can simply do it like this
+```
+story = getStory('123', 'ABC')
+```
+Much easier. If we have several of these functions, we can enclose them all inside of a class. Then, the class becomes the sdk. To use it, we can simply instantiate an instance of the class, and then call any of the sdk methods on it.
+
+## oAuth
