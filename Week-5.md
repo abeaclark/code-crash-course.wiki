@@ -1,11 +1,11 @@
 # Week 5
 
 * [REST APIs](#rest-apis)
-* [Integrating with APIs](#integrating-with-apis)
 * [Secrets Management](#secrets-management)
 * [sdks](#sdks)
 * [Status Codes](#status-codes)
 * [Authentication](#authentication)
+* [Integrating with APIs](#integrating-with-apis)
 
 ## REST APIs
 What is an API? An API is an interface that allows you to interact with another system. We are going to focus on web APIs, which are a series of URL endpoints that create the interface for another website.
@@ -62,8 +62,6 @@ NOTE: some APIs, or some parts of APIs will require Authentication. We'll cover 
 
 Resources:
 * [REST Beginners Guide](https://code.tutsplus.com/tutorials/a-beginners-guide-to-http-and-rest--net-16340)
-
-## Integrating with APIs
 
 ## Secrets Management
 When building a site, it is very likely that you will need to include sensitive values that you do not want to expose to the world. How do you keep these safe?
@@ -180,3 +178,12 @@ Token Authentication involves the server assigning a token that uniquely identif
 
 ### oAuth
 oAuth is a protocol that is used to log in using another service's login. You have most definitely done this. Anywhere you see a button that says "Log in with Google", or "Log in with Facebook", oAuth is being used.
+
+## Integrating With APIs
+It's time to practice working with APIs. We can work with APIs on the frontend or backend, so we will practice both!
+
+### Frontend (Javascript)
+Let's show off our github account to people!
+#### CORS
+
+### Backend (Python)
