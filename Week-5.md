@@ -4,6 +4,7 @@
 * [Integrating with APIs](#integrating-with-apis)
 * [Secrets Management](#secrets-management)
 * [sdks](#sdks)
+* [Error Codes](#error-codes)
 * [Authentication](#authentication)
 
 ## REST APIs
@@ -113,4 +114,50 @@ story = getStory('123', 'ABC')
 ```
 Much easier. If we have several of these functions, we can enclose them all inside of a class. Then, the class becomes the sdk. To use it, we can simply instantiate an instance of the class, and then call any of the sdk methods on it.
 
-## oAuth
+Here is an example of what an sdk class could look like:
+```
+import requests
+
+base_url = 'https://api.com'
+
+class MySDK:
+    __init__(self, auth_token):
+        self.auth_token = auth_token
+
+    def getStory(project_id, story_id):
+        url = self.base_url + '/projects/' + project_id + '/stories/' + story_id
+        story = requests.get(url, headers={'Authorization': 'Token ' + self.auth_token})
+        return story.json()
+
+    def updateStory(project_id, story_id, data):
+        url = self.base_url + '/projects/' + project_id + '/stories/' + story_id
+        res = requests.patch(url, data, headers={'Authorization': 'Token ' + self.auth_token})
+        return res.json()
+```
+This sdk allows you to initiate it with an `auth_token`. This is a common authorization measure for APIs that you include in a header. Then, you can call any of the two helper methods with their associated data. So, using the sdk would look like this:
+
+```
+sdk_instance = MySDK('ASLKJF2342SK')
+
+story = sdk_instance.get_story('ASLKJ3934K', 'KLJFDKDF49K')
+
+sdk_instance.update_story('ASLKJ3934K', 'KLJFDKDF49K', { 'name': 'Get this story done!' })
+```
+
+Take a look at the following sdks to see how it looks in real use cases:
+* [Zillow SDK](https://github.com/seme0021/python-zillow/blob/master/zillow/api.py)
+* [Fitbit](https://github.com/orcasgit/python-fitbit/blob/master/fitbit/api.py#L164)
+
+Check these Javascript versions out for extra practice:
+* [Yelp](https://github.com/olalonde/node-yelp/blob/master/src/index.js)
+* [Weather](https://github.com/noazark/weather/blob/master/lib/weather.js)
+
+## Error Codes
+
+## Authentication
+### No Auth
+### Basic Auth
+### Token Authentication
+#### Standard Token
+#### JWT
+### oAuth
