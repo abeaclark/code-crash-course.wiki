@@ -52,33 +52,33 @@ If at any point you think that an activity, link, reading, etc. is not helping y
   - Javascript
   - jquery
 * Week 5
-  - Designing a REST API
-  - Writing tests
+  - REST API
+  - Integrating with APIs
+  - Imports
   - Secrets Management
-  - Integrating with external APIs
-* Week 6
-  - Encryption
-  - Intro to dns
   - sdks
-  - oauth
-* Week 7
+  - oAuth
+* Week 6
   - React
   - regex
   - ngrok
   - webhooks
-* Week 8
+* Week 7
   - React (cont.)
   - Makefiles
   - Cron
-* Week 9
-  - How the web works
+* Week 8
+  - API Backend + Javascript Frontend
+  - Writing tests
   - Algorithms
+  - Recursion
+* Career Landscape and Resources
+* What to learn next
 
 TO ADD:
-  - Postman (request types)
+  - Encryption
   - Admin interface
-  - Imports
-  - Recursion
-  - The DOM
+  - How the web works
+  - Intro to dns
 
 
