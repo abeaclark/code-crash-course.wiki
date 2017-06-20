@@ -169,7 +169,7 @@ Generally, authentication usually happens by using a unique identifier that is s
 ### No Auth
 One option is to have no auth. This is ok for sites where you don't need to customize much for the user, or show them anything that is unique to them. This may work if you have a static blog, for example, where you want to show the same content to everyone. To use no auth, you simply send requests without any special headers or parameters.
 
-## Session Auth
+### Session Auth
 Session auth is generally used in systems where the backend server also sends down the html content for the user. On the first request, the server sends a unique token that is saved in the browser and sent up with each subsequent request.
 
 ### Basic Auth
