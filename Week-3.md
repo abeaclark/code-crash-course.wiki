@@ -225,8 +225,9 @@ npm install -g -save <PACKAGE NAME>`
 
 Let's practice with npm:
 ```
-# create a package.json to track your packages
-touch package.json
+# initiate your project with npm, this will create a package.json to track your packages
+# just press enter until the prompt finishes to accept the default values
+npm init
 
 # install your first package, and save it to your package.json
 npm install one-liner-joke --save
