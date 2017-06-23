@@ -183,7 +183,94 @@ oAuth is a protocol that is used to log in using another service's login. You ha
 It's time to practice working with APIs. We can work with APIs on the frontend or backend, so we will practice both!
 
 ### Frontend (Javascript)
-Let's show off our github account to people!
+Let's show off our github account to people! We will add a list of our github repositories to our personal site so that people know how good at coding we are.
+
+We will be using the [List User Repos endpoint of the github api](https://developer.github.com/v3/repos/#list-user-repositories)
+
+Take a few minutes to see if you can get the API to work for you in [Postman](https://www.getpostman.com/). You should be able to make a `GET` request, inputing your own github username, and see a list of your repos.
+
+For me, the request looks like this:
+```
+GET https://api.github.com/users/abeaclark/repos
+```
+Let's look at the response. We get an array with objects inside. Each object represents one of our repos. You can look through the attributes to see all of the information that is available to you regarding that repo. Github even gives you other urls you can request to see expanded information.
+
+Let's add this to our mobile site. To do so, we will need to use javascript. So, let's create another file called `main.js` in the root directory of our project.
+```
+touch main.js
+```
+This is where we will put the javascript we are using.
+
+To make things more fun, let's require people to press a button in order to see our repositories (instead of just displaying them)
+
+This means, that we will need to add a few things to our html file:
+* A button that fires of a javascript request when it is pressed
+* A container that will hold the repo names when we get them back
+
+In our JS file, we will need the following:
+* A function that requests our current repos from github when a button is pressed
+* A function that adds the repos list to the HTML
+
+Take a few minutes to try to do this on your own. It's ok if you get stumped for a little while (Even I did for a bit creating this demo).
+
+Here is how I would approach it:
+
+**index.html:**
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="main.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Abe's site</h1>
+      <p>Hello everyone!</p>
+    </div>
+    <button id="showRepos">
+    Check out my Repos!
+    </button>
+    <ul id="repoContainer">
+    </ul>
+    <script src="main.js"></script>
+  </body>
+</html>
+```
+**main.js:**
+```
+jQuery(document).ready(function($) {
+
+  function getRepos() {
+    $.get("https://api.github.com/users/abeaclark/repos")
+      .then(function(data) {
+        var repoContainer = $('#repoContainer')
+        displayRepos(repoContainer, data)
+      })
+  }
+
+  function displayRepos(container, repos) {
+    $.each(repos, function(index, repo){
+      container.append('<li>' + repo.name + '</li>')
+    })
+  }
+
+  var button = $('#showRepos')
+  button.on( 'click', getRepos) 
+});
+```
+
+A few notes:
+* I required jquery in my html document so that I could use some of Jquery's methods (some helpful methods that Javascript doesn't have)
+* I wrap my javascript/jquery code in a function `jQuery(document).ready(function($) { ... })`. This makes sure that your javascript doesn't run until the browser has finished rendering the DOM. If you don't do this, you'll notice some very annoying and hard to debug errors
+* I assign the elements that I want to change an `id` so that I can find them easily in my javascript
+* Inside `getRepos` I use the javascript promise that jquery `$.get()` returns to wait to display the repos until after they have returned from the API call
+
+If you are feeling excited by this activity, try adding some of these:
+* Style this list to look nice
+* Also show the description for each repository
+* Allow the user to input a github username and retrieve the repos for that user
+
 #### CORS
 
 ### Backend (Python)
