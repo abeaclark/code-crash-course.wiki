@@ -273,7 +273,7 @@ If you are feeling excited by this activity, try adding some of these:
 * Be prepared for an error in the API call. Add a [`.catch`](http://odetocode.com/blogs/scott/archive/2015/10/01/javascript-promises-and-error-handling.aspx) function that will show an error on the screen when the API request fails.
 
 #### CORS
-CORS (Cross Origin Resource Sharing) is a security measure that servers use. You can read up on it, but the details are a little hard to swallow at first. What you need to know is that often API requests will fail if you are serving your file directly from the file system. That is what we were doing in the example above. And example of this can be seen if you open your `index.html` from above and reveal the developer console (`<COMMAND>``<OPTION>``i`). We are going to make a call to another API that enforces this standard.
+CORS ([Cross Origin Resource Sharing](https://jvaneyck.wordpress.com/2014/01/07/cross-domain-requests-in-javascript/)) is a security measure that servers use. You can read up on it, but the details are a little hard to swallow at first. What you need to know is that often API requests will fail if you are serving your file directly from the file system. That is what we were doing in the example above. And example of this can be seen if you open your `index.html` from above and reveal the developer console (`<COMMAND>``<OPTION>``i`). We are going to make a call to another API that enforces this standard.
 
 Paste this code into your web console (To get an inspirational quote from [this API](https://quotesondesign.com/api-v4-0/):
 ```
