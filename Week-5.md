@@ -270,7 +270,49 @@ If you are feeling excited by this activity, try adding some of these:
 * Style this list to look nice
 * Also show the description for each repository
 * Allow the user to input a github username and retrieve the repos for that user
+* Be prepared for an error in the API call. Add a [`.catch`](http://odetocode.com/blogs/scott/archive/2015/10/01/javascript-promises-and-error-handling.aspx) function that will show an error on the screen when the API request fails.
 
 #### CORS
+CORS (Cross Origin Resource Sharing) is a security measure that servers use. You can read up on it, but the details are a little hard to swallow at first. What you need to know is that often API requests will fail if you are serving your file directly from the file system. That is what we were doing in the example above. And example of this can be seen if you open your `index.html` from above and reveal the developer console (`<COMMAND>``<OPTION>``i`). We are going to make a call to another API that enforces this standard.
+
+Paste this code into your web console (To get an inspirational quote from [this API](https://quotesondesign.com/api-v4-0/):
+```
+$.get('http://quotesondesign.com/wp-json/posts')
+```
+You should see an error come back that looks like this:
+```
+XMLHttpRequest cannot load http://quotesondesign.com/wp-json/posts. The 'Access-Control-Allow-Origin' header has a value 'http://localhost:8000' that is not equal to the supplied origin. Origin 'null' is therefore not allowed access.
+```
+This error cost me nearly 15hrs at the first hackathon I attended. One common reason for this error is that you are not serving your content from a web server, you are just opening the file directly from your computer. You can tell this because if you look in your URL bar, you will see something like this:
+```
+file:///Users/<USERNAME>/Desktop/test/index.html
+```
+When you serve files using a web server, it will look more like this:
+```
+localhost:8000
+```
+But, we really want to include and be able to test this API. How can we? Well, we need to server our files on a server.
+
+Luckily there is a simple way to do this using a built-in python function. In your terminal, navigate into the base directory for your site (where you have `index.html`). Then run this function:
+```
+python -m SimpleHTTPServer
+```
+You will see something like this:
+```
+Serving HTTP on 0.0.0.0 port 8000 ...
+```
+That means that your site is being served on a simple web server on port 8000.
+
+To see your site, visit [http://localhost:8000](http://localhost:8000)
+
+Now, let's try the API command from before:
+```
+$.get('http://quotesondesign.com/wp-json/posts')
+```
+It should work! If you change the code like this, you should see the response printed:
+```
+$.get('http://quotesondesign.com/wp-json/posts').then(function(data){ console.log(data)})
+```
+You may sometimes see this error for other reasons (such as leaving out an API key), but this is always a good thing to check first!
 
 ### Backend (Python)
