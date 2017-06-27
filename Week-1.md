@@ -103,8 +103,9 @@ Software development makes use of lots of tools that don't come standard on most
   - Paste this code somewhere in your bash profile: `if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi`
   - `pyenv install 3.6.0`
   - `pyenv global 3.6.0` This sets our global python version
+  - Type into the terminal `python --version` you should see `Python 3.6.0`
   - Note, pyenv also installed a program called `pip` that is used to download python packages
-* Install virtualenv. `brew install virtualenv`
+* Install virtualenv. `pip install virtualenv`
 * Install node. `brew install node`
 * Install Postgresql. `brew install postgresql`, then `brew services start postgresql`
 
