@@ -263,9 +263,12 @@ cd ~/projects
 mkdir test_project
 
 # initialize the project with a virtualenv
-# the `-p python3` flag means we want to use python3 for the project (2.7 is installed by default on your mac)
+# the `-p` flag means we want to specify which version of python to use (2.7 is installed by default on your mac, but we installed 3.6.0 with pyenv)
 # venv is the name of the virtual environment you are creating
-virtualenv -p python3 venv
+# Subsitute your user name for <USER_NAME>
+# If you don't know your user name, type this command `cd && cd .. && ls`. You should see it there.
+virtualenv -p /Users/<USER_NAME>/.pyenv/versions/3.6.0/bin/python3.6 venv
+source venv/bin/activate
 
 # When you type `ls` you should see a new directory called `venv`
 ls
