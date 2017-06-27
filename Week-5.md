@@ -322,9 +322,9 @@ Let's practice this. We'll modify our service so that people can text the joke t
 
 Here is an overview of how we'll do this:
 * Create another Controller (Called `View` in Django) that will accept the phone number and call the Twilio API to send a text
-* Code to call the Twilio API inside of our controller
 * Add a text input and a button to our current joke page that allows someone to send us their phone number
 * Add message on the front end to show that the text was sent successfully
+* Add backend code to call the Twilio API inside of our controller
 
 Let's add another url and controller to the app. This will not be a page that people visit. Instead, it will be an API endpoint. We'll send the phone number and the text of the joke to this endpoint. Then, this endpoint will trigger the Twilio API to send a text message. Then it will let our frontend know that everything worked (Or send back error text if it didn't).
 
@@ -342,7 +342,7 @@ class Home(View):
 
 class TextJoke(View):
     def post(self, request):
-        print(request.data)
+        print(request.POST)
         return HttpResponse("Success")
 ```
 Then we need to add this to our `urls.py` file. Add the import and a line to the `urlpatterns`.
@@ -372,4 +372,63 @@ urlpatterns = [
     url(r'^send-text', TextJoke.as_view()),
     url(r'^', Home.as_view()),
 ]
+```
+Now if you refresh the page, what happens? I got a white screen. What were you expecting? I was expecting the text "Success". Hmmm... Why isn't it working?
+
+Go back to your `views.py` file and compare the code for the `Home` view with the code for the `TextJoke` view.
+
+One important difference is the name of the function inside the class. In the `Home` view, the function name is `get`, but in the `TextJoke` view, the function name is `post`. You probably guessed, this determines how you are able to access the endpoint. If we want to get the response we are looking for, we need to send a post request to that endpoint.
+
+By default the web browser performs a `get` request when you type in a url. To do a post request, let's use Postman.
+
+Do a POST request to [http://localhost:8000/send-text](http://localhost:8000/send-text)
+
+You likely got another error (Do you hate me yet???). Mine has a lot of text output, but this is the main part:
+```
+<p>CSRF verification failed. Request aborted.</p>
+<p>You are seeing this message because this site requires a CSRF cookie when submitting forms. This cookie is required for security reasons, to ensure that your browser is not being hijacked by third parties.</p>
+```
+Feel free to research about [CSRF verification](http://www.squarefree.com/securitytips/web-developers.html#CSRF). In short, it is a security measure to make sure that it is the frontend of your site talking to the backend and not someone trying to pretend they are your frontend. This is important if you are serving your html from you backend (That's what we are doing in this example).
+
+What's the solution? Well, Let's move on to the next part of our current project, and we'll see how it is handled.
+
+Let's edit our template to add a form that will call our API endpoint.
+```
+Check out this funny joke: {{ joke }}
+<br>
+<br>
+Text yourself this joke:
+<form action="/send-text/" method="post">
+    {% csrf_token %}
+    <label for="phone-number">Phone Number</label>
+    <input id="phone-number" type="phone-number" name="phone-number">
+    <input id="joke" type="hidden" name="joke" value="{{ joke }}">
+    <input type="submit" value="Send Text">
+</form>
+```
+Take a look at the code above:
+* The `input`s are wrapped in a `form` element. This automatically sends the data to the url in the `action` attribute
+* The `action` attribute is directed to the endpoint we created and then `method` makes sure it is a POST request
+* The `{% csrf_token %}` takes care of the security issue we ran into earlier (Django makes this easy)
+* The `label` and `input` for the phone number make it clear to the user where to type their number
+* The `input` for the joke is hidden, and the value is set to `{{ joke }}`. This means that the current joke will be sent to our endpoint as well
+* The final input is of type `submit`. This means it is will be a button that submits the form and calls the `action` method
+
+Refresh your browser on the home page. you should see the form. Give it a try!
+
+Currently, you will be taken to the new page at `/send-text/` that shows success! Awesome. In the end, we don't want to go to this page, but we'll handle that a bit later.
+
+Next, sign up on [Twilio](https://www.twilio.com/) for an account. Each account comes with test account credentials, so you shouldn't have to pay any money up front.
+
+Go to ` Phone Numbers > Tools > Test Credentials ` ([Direct Link](https://www.twilio.com/console/phone-numbers/dev-tools/test-credentials)) and take note of these two test keys; You will need them to access the API:
+* TEST ACCOUNT SID
+* TEST AUTH TOKEN
+
+Install the twilio python sdk
+```
+pip install twilio
+```
+Then, add code to send a text message to your `views.py`
+```
+
 ```
