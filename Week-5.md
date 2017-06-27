@@ -316,3 +316,60 @@ $.get('http://quotesondesign.com/wp-json/posts').then(function(data){ console.lo
 You may sometimes see this error for other reasons (such as leaving out an API key), but this is always a good thing to check first!
 
 ### Backend (Python)
+If we can access APIs on the frontend, why would we want to do it on the backend. There are a few reasons, but one of the most important is when you are required to use secret keys to access the API. If we include the keys on the front end, they will be accessible to anyone. This is a problem. Let's say you are using an API that costs you $0.01/request. If someone gets ahold of your key, they could make unlimited requests on your account and rack up quite a bill!
+
+Let's practice this. We'll modify our service so that people can text the joke to a friend!
+
+Here is an overview of how we'll do this:
+* Create another Controller (Called `View` in Django) that will accept the phone number and call the Twilio API to send a text
+* Code to call the Twilio API inside of our controller
+* Add a text input and a button to our current joke page that allows someone to send us their phone number
+* Add message on the front end to show that the text was sent successfully
+
+Let's add another url and controller to the app. This will not be a page that people visit. Instead, it will be an API endpoint. We'll send the phone number and the text of the joke to this endpoint. Then, this endpoint will trigger the Twilio API to send a text message. Then it will let our frontend know that everything worked (Or send back error text if it didn't).
+
+Create a new controller inside your `views.py` file. You can add it underneath your `Home` class. You will also need to import `HttpResponse`:
+```
+
+from django.http import HttpResponse
+from django.views import View
+from django.shortcuts import render
+from django.http import HttpResponse
+import pyjokes
+
+class Home(View):
+   ... Your Home Code here ...
+
+class TextJoke(View):
+    def post(self, request):
+        print(request.data)
+        return HttpResponse("Success")
+```
+Then we need to add this to our `urls.py` file. Add the import and a line to the `urlpatterns`.
+```
+from django.conf.urls import url
+from django.contrib import admin
+from jokes.views import Home, TextJoke
+
+urlpatterns = [
+    url(r'^admin/', admin.site.urls),
+    url(r'^', Home.as_view()),
+    url(r'^send-text', TextJoke.as_view()),
+]
+```
+Great! Let's visit our new endpoint to check it out. Run your server and visit [http://localhost:8000/send-test](http://localhost:8000/send-test).
+
+Interesting...I saw the same exact page as our based route. There was a funny joke, but not what I was hoping to see.
+
+Why isn't it working correctly? Well, it has to do with the order that our urls are listed in. Since the urls use regex, Django starts testing the requested url from the top down in the url list. In our case, it looks at `r'^'` first (which corresponds to nothing after the base url). The problem with this is that EVERY url will match this pattern, because there isn't really any pattern to match. The way around this is the change the order of our urls. Bump the home page url down to the bottom of the list:
+```
+from django.conf.urls import url
+from django.contrib import admin
+from jokes.views import Home, TextJoke
+
+urlpatterns = [
+    url(r'^admin/', admin.site.urls),
+    url(r'^send-text', TextJoke.as_view()),
+    url(r'^', Home.as_view()),
+]
+```
