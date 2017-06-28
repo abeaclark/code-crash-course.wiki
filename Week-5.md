@@ -326,7 +326,7 @@ Here is an overview of how we'll do this:
 * Add message on the front end to show that the text was sent successfully
 * Add backend code to call the Twilio API inside of our controller
 
-Let's add another url and controller to the app. This will not be a page that people visit. Instead, it will be an API endpoint. We'll send the phone number and the text of the joke to this endpoint. Then, this endpoint will trigger the Twilio API to send a text message. Then it will let our frontend know that everything worked (Or send back error text if it didn't).
+Let's add another url and controller to the app. We'll send the phone number and the text of the joke to this endpoint. Then, this endpoint will trigger the Twilio API to send a text message. Then it will let our frontend know that everything worked (Or send back error text if it didn't).
 
 Create a new controller inside your `views.py` file. You can add it underneath your `Home` class. You will also need to import `HttpResponse`:
 ```
@@ -399,10 +399,10 @@ Check out this funny joke: {{ joke }}
 <br>
 Text yourself this joke:
 <form action="/send-text/" method="post">
-    {% csrf_token %}
+	{% csrf_token %}
     <label for="phone-number">Phone Number</label>
     <input id="phone-number" type="phone-number" name="phone-number">
-    <input id="joke" type="hidden" name="joke" value="{{ joke }}">
+    <input type="hidden" id="joke" name="joke" value="{{joke}}">
     <input type="submit" value="Send Text">
 </form>
 ```
@@ -416,7 +416,7 @@ Take a look at the code above:
 
 Refresh your browser on the home page. you should see the form. Give it a try!
 
-Currently, you will be taken to the new page at `/send-text/` that shows success! Awesome. In the end, we don't want to go to this page, but we'll handle that a bit later.
+You will be taken to the new page at `/send-text/` that shows success!
 
 Next, sign up on [Twilio](https://www.twilio.com/) for an account. Each account comes with test account credentials, so you shouldn't have to pay any money up front.
 
@@ -428,7 +428,54 @@ Install the twilio python sdk
 ```
 pip install twilio
 ```
-Then, add code to send a text message to your `views.py`
+Then, add code to send a text message to your `views.py`. I broke it out into a helper method called `sendTextMessage`.
 ```
+from django.http import HttpResponse
+from django.views import View
+from django.shortcuts import render
+from django.http import HttpResponse
+import pyjokes
+from twilio.rest import Client
 
+# Your Account SID
+account_sid = "AC23ca8d59856f5a920b63242af3b8b9e2"
+# Your Test Auth Token
+auth_token  = "ce26ed0fb2dc5513e85d6c3ba716c1d9"
+# Instantiate the twilio SDK with your values
+client = Client(account_sid, auth_token)
+
+# Helper method for sending text messages
+def sendTextMessage(phone_number, body):
+    return client.messages.create(
+        to=phone_number,
+        from_='+15005550006',
+        body=body)
+
+class Home(View):
+    def get(self, request):
+        context = {
+            'joke': pyjokes.get_joke()
+        }
+        return render(request, "home.html", context)
+
+class TextJoke(View):
+    def post(self, request):
+        print(request.POST)
+        phone_number = request.POST.get('phone-number')
+        joke = request.POST.get('joke')
+        try:
+            sendTextMessage(phone_number, joke)
+        except:
+            return HttpResponse("There was an error sending the message")
+        return HttpResponse("Success")
 ```
+Above, you will also noticed that I wrapped the `sendTextMessage` helper method in a Try/Except block. A Try Except block is a common pattern found in programming languages. You use it when you have a part of your code that may throw an error if something goes wrong. In this case, we wrap the `sendTextMessage` helper method in a Try block because if there is an error, we want to display a different message to the user. The except block determines what happens if the try block finds an error.
+
+In this case, we want to return the text "There was an error sending the message" if there is an error calling twilio, but return "Success" if not. A great place for a Try/Except block.
+
+Now, if you run this code and submit a valid phone number, you should see "Success" on the new screen. If you input an invalid phone number, you should see the error message.
+
+One thing you probably noticed is that in either case, you don't actually get the text message. This is OK! Unfortunately, Twilio actually doesn't let you send a real text message with test credentials. For that you need to sign up for a real account and pay a little money. Your choice if you would like to! But, we can still practice as if the text message is being sent, because if the twilio code doesn't return an error, we know it worked!
+
+Congrats! You've got a form that calls an API.
+
