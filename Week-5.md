@@ -505,6 +505,55 @@ If you get an error that says that it couldn't connect to the server, you probab
 ```
 brew services start postgresql
 ```
+Most likely you got the following error:
+```
+psql: FATAL:  database "<YOUR USERNAME>" does not exist
+```
+Here is why you get that error: the command `psql` is designed to bring you into a REPL that gives you access to one of your local databases (Your single postgres installation can host lots of DBs). By default, it assumes that you are trying to access a database that is named your username. For example, my username is `Abe`, so postgres looks for a database called `Abe` to give you access to.
+
+Well, we haven't created any databases yet, so it has nothing to access. Create one now that is named that same as your username:
+```
+createdb `whoami`
+# Note: `whoami` returns your username, you can try running it on its own to experiment
+```
+Great, now run `psql` again.
+You should see something like this:
+```
+psql (9.6.3)
+Type "help" for help.
+
+<YOUR USERNAME>=#
+```
+This means that we are inside your Postgres REPL for the database named after your username. We can do lots of stuff in here, like create tables, add rows, delete things, etc. But for now, let's practice the most important command (exiting the REPL). You may be inclined to try `<control> C` or `exit`. These won't work. Here is the command that gets you back out:
+```
+\q <enter>
+```
+Now you should be back into your standard terminal.
+
+In order for Django to access postgres, you will need to set up two things:
+* A database instance for this specific postgres app to write/read data to/from
+* A postgres "user" for the Django app to use to access the postgres DB (think, username and password)
+
+Let's set this up with the following commands. For this practice, we'll be creating a new Django App called "django_with_postgres", so let's use that name for our database and db user as well:
+```
+# Enter the postgres REPL
+psql
+
+# Create a DB for your new Django app to use
+# NOTE: All lines in the postgres REPL must end with a semicolon
+CREATE DATABASE django_with_postgres;
+
+# Create a user for your app to use and assign it a password
+CREATE USER django_with_postgres_user WITH PASSWORD 'myPassword';
+
+# Give the user you just created access to all actions on your postgres DB:
+GRANT ALL PRIVILEGES ON DATABASE django_with_postgres TO django_with_postgres_user;
+
+# Exit
+\q
+```
+### Set up Django to Access Postgres
+
 ### Models
 
 
