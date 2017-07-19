@@ -6,6 +6,9 @@
 * [Status Codes](#status-codes)
 * [Authentication](#authentication)
 * [Integrating with APIs](#integrating-with-apis)
+* [Models and Migrations](#models-and-migrations)
+* [Common Architectures](#common-architectures)
+* [Django CRUD app](#django-crud-app)
 
 ## REST APIs
 What is an API? An API is an interface that allows you to interact with another system. We are going to focus on web APIs, which are a series of URL endpoints that create the interface for another website.
@@ -479,3 +482,32 @@ One thing you probably noticed is that in either case, you don't actually get th
 
 Congrats! You've got a form that calls an API.
 
+## Models and Migrations
+Up to this point, we have been running without a database. This means that we have no reliable way to persist data on the server. Let's look at how to set up a database to work with Django. This will allow us to persist data in our models and will finally get rid of this annoying error you have been seeing:
+```
+You have 13 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, auth, contenttypes, sessions.
+Run 'python manage.py migrate' to apply them.
+```
+
+### Postgres
+Postgres is a popular SQL-based database. Another popular one you may have heard about is mySQl. They are pretty similar, but for not we will use postgres.
+
+You should have already installed postgres on your system in Week 1. Check to make sure Postgres is running by typing:
+```
+psql
+```
+If it says command not found, then you need to run these commands from Week 1 to install and start Postgres:
+```
+brew install postgresql && brew services start postgresql
+# Note: type `brew tap homebrew/services` first if you do not have brew services
+```
+If you get an error that says that it couldn't connect to the server, you probably just need to start the server:
+```
+brew services start postgresql
+```
+### Models
+
+
+
+## Common Architectures
+## Django CRUD app
