@@ -553,9 +553,86 @@ GRANT ALL PRIVILEGES ON DATABASE django_with_postgres TO django_with_postgres_us
 \q
 ```
 ### Set up Django to Access Postgres
+Let's create a new Django project that we will use to experience with models, migrations, and postgres.
+```
+# Move to your projects directory
+cd ~/projects
 
-### Models
+# Create a new django project called `django_with_postgres`
+django-admin startproject django_with_postgres
 
+cd django_with_postgres
+
+# create a virtual environment for our new project and activate it
+# Subsitute your user name for <USER_NAME>
+# If you don't know your user name, type this command `cd && cd .. && ls`. You should see it there.
+virtualenv -p /Users/<USER_NAME>/.pyenv/versions/3.6.0/bin/python3.6 venv
+source venv/bin/activate
+
+# We'll need to reinstall Django in the local scope so that the app has access to it
+pip install django
+
+# Create a requirements.txt file to track our dependencies
+touch requirements.txt
+
+# Write all currently installed packages to our requirements.txt file
+pip freeze > requirements.txt
+```
+Make sure your new app runs, debug any errors if not
+```
+python manage.py runserver
+```
+Postgres requires a special package to work, install it and add it to `requirements.txt`
+```
+pip install psycopg2
+pip freeze > requirements.txt
+```
+Alter the Django config to use postgres instead of sqlite. Change the `DATABASES` section of `settings.py` to include the details needed for postgres.
+* `NAME` should be the name of the database you created earlier (I called it `django_with_postgres`)
+* `USER` should be the user you gave access to the database (I used `django_with_postgress_user`)
+* `PASSWORD` should be the password you set earlier (I used `myPassword`)
+* Postgres runs on port 5432 of localhost by default
+
+Note that for a real project, you should keep things like passwords using a safer method. 
+```
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'django_with_postgres',
+        'USER': 'django_with_postgres_user',
+        'PASSWORD': 'myPassword',
+        'HOST': 'localhost',
+        'PORT': '5432',
+    }
+}
+```
+
+### Models & Migrations
+Let's test out our database connection by creating and running our base migrations.
+
+Now that we have postgres set up, let's add our first model. Django models are just like python models, they can have associated attributes and functions. For now we'll just focus on the attributes. The attributes will actually become items that are saved into the database. We'll create a few simple models that we designed earlier when we talked about database schemas. 
+
+Table Name: Owner
+
+column	role
+id	primary key
+name	attribute
+age	attribute
+address	foreign key
+Table Name: Pet
+
+column	role
+id	primary key
+name	attribute
+breed	attribute
+owner	foreign key
+Table Name: Address
+
+column	role
+id	primary key
+street_address	attribute
+zipcode	attribute
+state	attribute
 
 
 ## Common Architectures
