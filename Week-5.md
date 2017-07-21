@@ -800,7 +800,6 @@ Address.objects.all()
 # We can create another address
 # Since we added `null=True`
 address_instance_2 = Address.objects.create(street_address='Other Address', zipcode='11111', state='NY')
-```
 
 # Now this should return 2 addresses
 Address.objects.all()
@@ -823,6 +822,7 @@ owner.address
 
 # Great, things are working, let's exit the REPL
 exit()
+```
 
 ## Common Architectures
 ## Django CRUD app
